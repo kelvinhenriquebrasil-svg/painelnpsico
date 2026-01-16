@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PAINEL PSICO</title>
+
+<style>
+body{
+  margin:0;
+  background:#000;
+  font-family:Arial,sans-serif;
+  color:#fff;
+  overflow:hidden;
+}
+
+/* SPLASH */
+#splash{
+  position:fixed;
+  inset:0;
+  background:#000 url("sensi-psico.png") center/cover no-repeat;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:2000;
+}
+#splash span{
+  color:red;
+  font-size:32px;
+  font-weight:bold;
+  text-shadow:0 0 15px red;
+}
+
+/* BOTÃO FLUTUANTE */
+#floatBtn{
+  position:fixed;
+  right:15px;
+  bottom:20px;
+  width:64px;
+  height:64px;
+  border-radius:50%;
+  border:2px solid red;
+  box-shadow:0 0 20px red;
+  animation:pulse 1.5s infinite;
+  background:#000;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+  z-index:999;
+}
+#floatBtn img{
+  width:100%;
+  height:100%;
+  border-radius:50%;
+  object-fit:cover;
+}
+
+/* PULSE */
+@keyframes pulse{
+  0%{box-shadow:0 0 10px red;}
+  50%{box-shadow:0 0 30px red;}
+  100%{box-shadow:0 0 10px red;}
+}
+
+/* PAINEL */
+#panel{
+  position:fixed;
+  right:10px;
+  bottom:100px;
+  width:270px;
+  border-radius:18px;
+  overflow:hidden;
+  display:none;
+  transform:translateY(20px);
+  opacity:0;
+  transition:0.3s;
+  box-shadow:0 0 25px red;
+  border:2px solid red;
+}
+#panel.show{
+  display:block;
+  transform:translateY(0);
+  opacity:1;
+}
+#panel-bg{
+  background:url("sensi-psico.png") center/cover no-repeat;
+}
+#panel-overlay{
+  background:rgba(0,0,0,0.75);
+  padding:15px;
+}
+#panel h2{
+  text-align:center;
+  color:red;
+  text-shadow:0 0 8px red;
+}
+
+/* OPÇÕES */
+.option{
+  background:rgba(20,20,20,0.9);
+  border:1px solid red;
+  border-radius:12px;
+  padding:10px;
+  margin:8px 0;
+  text-align:center;
+  cursor:pointer;
+  transition:0.2s;
+}
+.option:hover{transform:scale(1.03);}
+.option.active{
+  background:red;
+  color:#000;
+  font-weight:bold;
+}
+
+/* MIRA */
+#crosshair{
+  position:fixed;
+  top:50%;
+  left:50%;
+  width:22px;
+  height:22px;
+  transform:translate(-50%,-50%);
+  pointer-events:none;
+  z-index:998;
+}
+#crosshair::before,#crosshair::after{
+  content:"";
+  position:absolute;
+  background:red;
+  box-shadow:0 0 6px red;
+}
+#crosshair::before{width:2px;height:22px;left:10px;}
+#crosshair::after{height:2px;width:22px;top:10px;}
+</style>
+</head>
+
+<body>
+
+<!-- SPLASH -->
+<div id="splash"><span>PAINEL PSICO</span></div>
+
+<!-- MIRA -->
+<div id="crosshair"></div>
+
+<!-- BOTÃO -->
+<div id="floatBtn">
+  <img src="psico-icon.png">
+</div>
+
+<!-- PAINEL -->
+<div id="panel">
+  <div id="panel-bg">
+    <div id="panel-overlay">
+      <h2>PAINEL PSICO</h2>
+      <div class="option" onclick="toggle(this)">🎯 Cabeça</div>
+      <div class="option" onclick="toggle(this)">🩸 Peito</div>
+      <div class="option" onclick="toggle(this)">💪 Ombro</div>
+      <div class="option" onclick="toggle(this)">🦵 Perna</div>
+      <div class="option" style="opacity:.6;">🔴 Mira Calibrada</div>
+    </div>
+  </div>
+</div>
+
+<script>
+const splash=document.getElementById("splash");
+setTimeout(()=>splash.style.display="none",2000);
+
+const btn=document.getElementById("floatBtn");
+const panel=document.getElementById("panel");
+
+btn.onclick=()=>{
+  if(navigator.vibrate) navigator.vibrate(40);
+  panel.classList.toggle("show");
+};
+
+function toggle(el){
+  if(navigator.vibrate) navigator.vibrate(25);
+  el.classList.toggle("active");
+}
+</script>
+
+</body>
+</html>
